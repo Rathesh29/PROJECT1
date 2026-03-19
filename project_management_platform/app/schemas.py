@@ -132,18 +132,25 @@ class Project(BaseModel):
         from_attributes = True # Idhu SQLAlchemy models-ah Pydantic-ku mathum
 
 
+from pydantic import BaseModel
+from typing import Optional
+
+# ... existing schemas like User, Project ...
+
+# Task creation-ku intha schema venum
 class TaskCreate(BaseModel):
     title: str
-    description: Optional[str] = "Assigned from Dashboard"
-    status: Optional[str] = "Pending"
-    project_id: int # Idhu kandippa venum
+    description: Optional[str] = None
+    status: str = "Pending"
+    project_id: int
 
-class TaskResponse(BaseModel):
+# Task response-ku intha schema venum
+class Task(BaseModel):
     id: int
     title: str
-    description: Optional[str] = None
+    description: Optional[str]
     status: str
-    project_id: int # Idhu mattum irundha podhum
+    project_id: int
 
     class Config:
-        from_attributes = True
+        from_attributes = True # SQLAlchemy model-ah Pydantic conversion panna idhu mukkiyam
